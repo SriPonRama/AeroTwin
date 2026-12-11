@@ -1,80 +1,91 @@
 # AeroTwin
+
 ### Physics-Informed Neural Networks for Aerospace Digital Twin Simulation
 
 **Bridging Deep Learning and Physics for Intelligent Engineering Simulations.**
 
 ## Overview
 
-AeroTwin is a Scientific Machine Learning (SciML) project exploring Physics-Informed Neural Networks (PINNs) for physics-aware thermal simulation of aerospace turbine blades.
+AeroTwin is an individual Scientific Machine Learning (SciML) project focused on exploring Physics-Informed Neural Networks (PINNs) for thermal simulation of aerospace turbine blades.
 
-The project aims to combine experimental sensor observations with governing physical equations to predict temperature distributions across complex geometries, even when real-world training data is limited.
-
-By incorporating physical constraints into neural network training, AeroTwin investigates an alternative approach to conventional data-driven simulation models.
+The project aims to combine numerical observations, physical governing equations and neural networks to estimate temperature distributions across engineering geometries.
 
 ## Problem Statement
 
-Traditional deep learning models rely heavily on large datasets and may produce predictions that violate fundamental physical laws.
+Conventional data-driven models depend heavily on large datasets and may produce predictions that violate fundamental physical laws.
 
-In aerospace engineering, collecting experimental failure data is expensive, and conventional computational simulations can require significant computational resources.
-
-AeroTwin addresses this challenge by exploring Physics-Informed Neural Networks that incorporate physical governing equations into the model's training objective.
+AeroTwin explores physics-informed learning to address limited-data scenarios by incorporating governing differential equations and boundary conditions into neural network training.
 
 ## Key Objectives
 
-- Develop Physics-Informed Neural Networks using PyTorch.
-- Incorporate governing partial differential equations into training.
-- Explore heat-transfer and fluid-flow modeling.
-- Process spatial coordinates and 3D turbine-blade geometries.
-- Predict temperature distributions under varying operating conditions.
-- Explore thermal stress estimation through solid-mechanics modeling.
-- Develop an interactive 3D digital twin visualization dashboard.
+- Develop PINNs using PyTorch.
+- Explore physics-based loss functions.
+- Implement heat-transfer governing equations.
+- Generate and process scientific datasets.
+- Investigate turbine-blade geometry and meshing.
+- Predict temperature distributions.
+- Explore thermal stress estimation.
+- Develop an interactive 3D visualization dashboard.
 
 ## Technology Stack
 
-| Component | Technologies |
-|---|---|
-| Programming | Python |
-| Deep Learning | PyTorch |
-| PINN Framework | DeepXDE |
-| Numerical Computing | NumPy, SciPy |
-| Data Visualization | Matplotlib, Plotly |
-| Geometry Processing | Gmsh, meshio |
-| Frontend | React |
-| 3D Visualization | Three.js |
-| Backend | FastAPI |
+| Component            | Technologies         |
+| -------------------- | -------------------- |
+| Programming Language | Python               |
+| Deep Learning        | PyTorch              |
+| PINN Framework       | DeepXDE              |
+| Scientific Computing | NumPy, SciPy, Pandas |
+| Data Visualization   | Matplotlib, Plotly   |
+| Geometry Processing  | Gmsh, meshio         |
+| Frontend             | React                |
+| 3D Rendering         | Three.js             |
+| Backend              | FastAPI              |
 
-## System Architecture
+## Development Approach
 
-The proposed system consists of five major components:
+The project follows an incremental development approach:
 
-1. **Data Ingestion:** Processing turbine geometry, sensor readings and operating conditions.
-2. **Data Preparation:** Converting spatial geometry into computational coordinates and mesh representations.
-3. **SciML Engine:** Developing PINN models to approximate physical behavior.
-4. **Physics-Based Validation:** Evaluating predictions against governing equations and boundary conditions.
-5. **Digital Twin Dashboard:** Visualizing simulation results through interactive 3D representations.
+1. Scientific computing environment setup.
+2. Deep Learning fundamentals and PyTorch implementation.
+3. One-dimensional heat-transfer PINN.
+4. Higher-dimensional physics-informed modeling.
+5. Turbine geometry and mesh processing.
+6. Physics-based validation.
+7. Digital twin dashboard integration.
 
-## Development Roadmap
+## Project Structure
 
-- [ ] Python scientific computing foundation
-- [ ] Deep Learning fundamentals
-- [ ] PyTorch neural network implementation
-- [ ] One-dimensional heat-transfer PINN
-- [ ] Two-dimensional PINN experiments
-- [ ] Turbine-blade geometry processing
-- [ ] Three-dimensional thermal simulation
-- [ ] Physics-based validation
-- [ ] Thermal stress modeling
-- [ ] Interactive digital twin dashboard
+```text
+AeroTwin/
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── synthetic/
+├── docs/
+├── notebooks/
+├── src/
+│   ├── data_processing/
+│   ├── pinn/
+│   ├── physics/
+│   ├── simulation/
+│   └── visualization/
+├── tests/
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-## Project Status
+## Current Status
 
-**Status:** Initial Development / Research and Prototyping
+**Status: Initial Development**
 
-This project is under active development. Features and capabilities will be documented as they are implemented and validated.
+The project is currently in its environment setup and research phase. Features will be documented as they are implemented and validated.
 
-## Research Direction
+## Expected Outcome
 
-AeroTwin explores the intersection of:
+A working scientific machine learning prototype demonstrating physics-informed temperature prediction, with a roadmap towards turbine-blade simulation and interactive digital twin visualization.
+
+## Research Areas
 
 - Scientific Machine Learning
 - Physics-Informed Neural Networks
@@ -85,4 +96,4 @@ AeroTwin explores the intersection of:
 
 ---
 
-*Built with a focus on physics-aware learning, scientific computing and engineering simulation.*
+*An exploration of Scientific Machine Learning for physics-aware engineering simulations.*
