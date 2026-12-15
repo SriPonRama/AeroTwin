@@ -1,98 +1,118 @@
-# AeroTwin
-
-### Physics-Informed Neural Networks for Aerospace Digital Twin Simulation
+# AeroTwin — Physics-Informed Neural Networks for Aerospace Digital Twin Simulation
 
 **Bridging Deep Learning and Physics for Intelligent Engineering Simulations.**
 
-## Overview
+## 1. Project Overview
 
-AeroTwin is an individual Scientific Machine Learning (SciML) project focused on exploring Physics-Informed Neural Networks (PINNs) for thermal simulation of aerospace turbine blades.
+AeroTwin is an individual Scientific Machine Learning (SciML) internship project focused on exploring Physics-Informed Neural Networks (PINNs) for thermal simulation in aerospace engineering, with a long-term direction toward turbine-blade thermal digital twins.
 
-The project aims to combine numerical observations, physical governing equations and neural networks to estimate temperature distributions across engineering geometries.
+The project aims to combine sparse numerical or experimental observations, governing physical equations, and neural networks to estimate temperature distributions across engineering domains.
 
-## Problem Statement
+## 2. Problem Statement
 
-Conventional data-driven models depend heavily on large datasets and may produce predictions that violate fundamental physical laws.
+Conventional data-driven deep learning models depend heavily on large labeled datasets and can produce predictions that violate fundamental physical laws such as conservation of energy and boundary constraints.
 
-AeroTwin explores physics-informed learning to address limited-data scenarios by incorporating governing differential equations and boundary conditions into neural network training.
+In aerospace and industrial engineering, collecting high-resolution experimental thermal and failure data is costly and often impractical. AeroTwin explores Physics-Informed Neural Networks (PINNs) to incorporate governing partial differential equations (PDEs) and boundary/initial conditions directly into neural network training.
 
-## Key Objectives
+## 3. Motivation
 
-- Develop PINNs using PyTorch.
-- Explore physics-based loss functions.
-- Implement heat-transfer governing equations.
-- Generate and process scientific datasets.
-- Investigate turbine-blade geometry and meshing.
-- Predict temperature distributions.
-- Explore thermal stress estimation.
-- Develop an interactive 3D visualization dashboard.
+- **Data Scarcity in Aerospace:** Physical experiments and high-fidelity computational fluid dynamics (CFD) or finite-element simulations are expensive to run across every operating condition.
+- **Physical Consistency:** Embedding heat-transfer governing equations into the loss function encourages models to remain physically plausible even in sparse-data regimes.
+- **Digital Twin Readiness:** Fast surrogate inference after training is a key building block for future interactive digital twin monitoring and engineering analysis.
 
-## Technology Stack
+## 4. Project Objectives
 
-| Component            | Technologies         |
-| -------------------- | -------------------- |
-| Programming Language | Python               |
-| Deep Learning        | PyTorch              |
-| PINN Framework       | DeepXDE              |
-| Scientific Computing | NumPy, SciPy, Pandas |
-| Data Visualization   | Matplotlib, Plotly   |
-| Geometry Processing  | Gmsh, meshio         |
-| Frontend             | React                |
-| 3D Rendering         | Three.js             |
-| Backend              | FastAPI              |
+- Establish a reproducible Python scientific computing environment.
+- Prepare synthetic and structured datasets grounded in heat-transfer physics.
+- Develop neural network and PINN prototypes using PyTorch.
+- Formulate physics-based residual, boundary, and initial condition loss functions.
+- Validate 1D and higher-dimensional heat-transfer PINN models against analytical or numerical benchmarks.
+- Explore turbine-blade geometry representation, meshing, and thermal modeling.
+- Design a future backend API and interactive 3D digital twin visualization dashboard.
 
-## Development Approach
+## 5. Proposed System Architecture
 
-The project follows an incremental development approach:
+AeroTwin is organized around a modular pipeline (detailed in [docs/architecture.md](docs/architecture.md)):
 
-1. Scientific computing environment setup.
-2. Deep Learning fundamentals and PyTorch implementation.
-3. One-dimensional heat-transfer PINN.
-4. Higher-dimensional physics-informed modeling.
-5. Turbine geometry and mesh processing.
-6. Physics-based validation.
-7. Digital twin dashboard integration.
+```text
+Input Data → Data Processing → PINN Engine → Physics Validation → Simulation Results → Visualization
+```
 
-## Project Structure
+1. **Data Ingestion:** Loads experimental observations, synthetic reference data, and geometry inputs.
+2. **Data Processing:** Prepares spatial/temporal collocation points, normalization, and mesh coordinates.
+3. **Scientific Machine Learning Engine:** Houses neural network and PINN architectures.
+4. **Physics Module:** Encodes governing differential equations, boundary conditions, and physics residuals.
+5. **Simulation Module:** Runs trained surrogate inference and thermal field evaluation workflows.
+6. **Visualization Module:** Generates 2D scientific diagnostics and future 3D digital twin views.
+
+## 6. Technology Stack
+
+*Note: Listed technologies represent the planned stack across project phases. Only the base scientific computing packages (`numpy`, `pandas`, `scipy`, `matplotlib`, `jupyter`, `pytest`) are configured in the initial foundation environment.*
+
+| Component            | Planned Technologies   |
+| -------------------- | ---------------------- |
+| Programming Language | Python 3.11            |
+| Scientific Computing | NumPy, SciPy, Pandas   |
+| Data Visualization   | Matplotlib, Plotly     |
+| Notebooks & Testing  | Jupyter, pytest        |
+| Deep Learning        | PyTorch                |
+| PINN Framework       | DeepXDE                |
+| Geometry Processing  | Gmsh, meshio           |
+| Backend              | FastAPI                |
+| Frontend & 3D        | React, Three.js        |
+
+## 7. Development Phases
+
+The planned roadmap spans eight incremental phases (see [docs/development-roadmap.md](docs/development-roadmap.md)):
+
+1. **Phase 1:** Project Foundation
+2. **Phase 2:** Scientific Computing and Dataset Preparation
+3. **Phase 3:** Deep Learning and PyTorch
+4. **Phase 4:** Physics and Mathematical Foundations
+5. **Phase 5:** PINN Development
+6. **Phase 6:** PINN Validation and Engineering Simulation
+7. **Phase 7:** Backend and Digital Twin Dashboard
+8. **Phase 8:** Integration, Testing and Documentation
+
+## 8. Repository Structure
 
 ```text
 AeroTwin/
 ├── data/
 │   ├── raw/
 │   ├── processed/
-│   └── synthetic/
+│   ├── synthetic/
+│   └── README.md
 ├── docs/
+│   ├── architecture.md
+│   └── development-roadmap.md
+├── models/
 ├── notebooks/
+├── results/
 ├── src/
+│   ├── __init__.py
 │   ├── data_processing/
-│   ├── pinn/
+│   ├── models/
 │   ├── physics/
+│   ├── pinn/
 │   ├── simulation/
 │   └── visualization/
 ├── tests/
-├── requirements.txt
+├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-## Current Status
+## 9. Current Implementation Status
 
-**Status: Initial Development**
+**Status: Initial Development (Day 1 — Project Foundation)**
 
-The project is currently in its environment setup and research phase. Features will be documented as they are implemented and validated.
+The repository is currently in its initial project foundation and environment setup stage. PINNs, governing PDE solvers, turbine-blade simulation, CFD, thermal stress modeling, backend APIs, and 3D visualization have **not** been implemented yet. Features will be documented as each phase is built and verified.
 
-## Expected Outcome
+## 10. Expected Outcome
 
-A working scientific machine learning prototype demonstrating physics-informed temperature prediction, with a roadmap towards turbine-blade simulation and interactive digital twin visualization.
-
-## Research Areas
-
-- Scientific Machine Learning
-- Physics-Informed Neural Networks
-- Computational Fluid Dynamics
-- Heat Transfer and Thermodynamics
-- Industrial Digital Twins
-- Aerospace Engineering
+A clean, reproducible scientific machine learning prototype demonstrating physics-informed thermal prediction validated against physical benchmarks, establishing a structured foundation toward aerospace turbine-blade simulation and digital twin visualization.
 
 ---
 

@@ -1,44 +1,54 @@
 # AeroTwin Development Roadmap
 
+All future phases and tasks remain unchecked until implemented and verified.
+
 ## Phase 1: Project Foundation
 
-- [ ] Repository initialization
-- [ ] Python environment setup
-- [ ] Scientific computing dependencies
-- [ ] Dataset research
+- [ ] Repository initialization and structure verification
+- [ ] Python 3.11 virtual environment setup
+- [ ] Base scientific computing dependencies (`numpy`, `pandas`, `scipy`, `matplotlib`, `jupyter`, `pytest`)
+- [ ] Initial project documentation (`README.md`, architecture, roadmap, data rules)
 
-## Phase 2: Deep Learning
+## Phase 2: Scientific Computing and Dataset Preparation
 
-- [ ] Neural network fundamentals
-- [ ] PyTorch implementation
-- [ ] Model training and evaluation
+- [ ] Exploratory numerical workflows in NumPy, SciPy, and Pandas
+- [ ] Synthetic heat-transfer benchmark dataset generation
+- [ ] Data preprocessing and coordinate sampling utilities
+- [ ] Dataset source and unit documentation
 
-## Phase 3: PINN Development
+## Phase 3: Deep Learning and PyTorch
 
-- [ ] Understand heat-transfer PDE
-- [ ] Implement automatic differentiation
-- [ ] Develop physics-based loss
-- [ ] Train 1D heat-transfer PINN
-- [ ] Validate against analytical solution
+- [ ] Neural network fundamentals and baseline MLP architecture
+- [ ] PyTorch environment configuration and hardware check
+- [ ] Baseline data-driven regression training and evaluation
 
-## Phase 4: Engineering Simulation
+## Phase 4: Physics and Mathematical Foundations
 
-- [ ] Extend to 2D heat transfer
-- [ ] Explore turbine geometry
-- [ ] Introduce mesh processing
-- [ ] Explore 3D thermal modeling
+- [ ] Formulation of 1D and 2D heat-transfer governing equations
+- [ ] Boundary and initial condition specification
+- [ ] Analytical and numerical reference solutions for verification
 
-## Phase 5: Digital Twin
+## Phase 5: PINN Development
 
-- [ ] Backend integration
-- [ ] React dashboard
-- [ ] Three.js visualization
-- [ ] Model inference integration
+- [ ] Automatic differentiation for spatial and temporal derivatives
+- [ ] PDE residual and boundary loss implementation
+- [ ] Training 1D heat-transfer PINN
+- [ ] Extending PINN formulation to higher dimensions
 
-## Phase 6: Validation and Documentation
+## Phase 6: PINN Validation and Engineering Simulation
 
-- [ ] Model evaluation
-- [ ] Performance analysis
-- [ ] Final documentation
+- [ ] Quantitative validation against analytical and numerical solutions
+- [ ] Turbine-blade geometry exploration and mesh processing
+- [ ] Multi-dimensional thermal simulation experiments
 
-Only mark a task complete after actual implementation and verification.
+## Phase 7: Backend and Digital Twin Dashboard
+
+- [ ] FastAPI backend service design for model inference
+- [ ] Interactive React frontend dashboard
+- [ ] Three.js 3D thermal field visualization
+
+## Phase 8: Integration, Testing and Documentation
+
+- [ ] End-to-end automated unit and physics-consistency tests
+- [ ] Performance benchmarking and error analysis
+- [ ] Final technical report and repository documentation

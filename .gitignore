@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyd
 
 # Virtual environments
 venv/
@@ -20,7 +21,7 @@ env/
 .env.*
 !.env.example
 
-# Data
+# Generated datasets
 data/raw/*
 data/processed/*
 data/synthetic/*
@@ -28,10 +29,16 @@ data/synthetic/*
 !data/processed/.gitkeep
 !data/synthetic/.gitkeep
 
-# Model checkpoints
+# Saved models and checkpoints
+models/*
+!models/.gitkeep
 *.pth
 *.pt
 *.ckpt
+
+# Temporary results and outputs
+results/*
+!results/.gitkeep
 
 # OS
 .DS_Store

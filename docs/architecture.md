@@ -2,38 +2,40 @@
 
 ## Overview
 
-AeroTwin is designed as a modular scientific machine learning system.
+AeroTwin is designed as a modular Scientific Machine Learning (SciML) system for physics-informed thermal simulation. All components below represent the proposed target architecture and will be implemented incrementally across the development roadmap.
 
-## Major Components
+## Proposed Components
 
 ### 1. Data Ingestion
 
-Handles scientific datasets, experimental observations and geometry inputs.
+Handles loading of raw experimental datasets, synthetic benchmark datasets, and future geometry/mesh inputs from `data/`.
 
 ### 2. Data Processing
 
-Prepares spatial coordinates, numerical data and geometry representations.
+Located under `src/data_processing/`. Prepares spatial and temporal coordinates, collocation points, feature scaling, and geometry representations for modeling.
 
-### 3. SciML Engine
+### 3. Scientific Machine Learning Engine
 
-Contains neural network architectures and Physics-Informed Neural Network implementations.
+Located under `src/models/` and `src/pinn/`. Contains neural network architectures, automatic differentiation workflows, and Physics-Informed Neural Network training loops.
 
 ### 4. Physics Module
 
-Contains governing equations, boundary conditions and physics-based loss calculations.
+Located under `src/physics/`. Encodes governing heat-transfer partial differential equations, initial/boundary conditions, material constants, and physics-based residual loss terms.
 
 ### 5. Simulation Module
 
-Handles model inference and temperature prediction workflows.
+Located under `src/simulation/`. Coordinates forward inference, parameter sweeps, and temperature distribution prediction workflows.
 
-### 6. Visualization
+### 6. Visualization Module
 
-Responsible for scientific plots and future 3D digital twin visualization.
+Located under `src/visualization/`. Responsible for scientific plots (convergence curves, 1D/2D thermal profiles, error comparisons) and future 3D digital twin visualization outputs.
 
-## Proposed Data Flow
+## Intended Data Flow
 
-Input Data → Data Processing → PINN Engine → Physics Validation → Simulation Results → Visualization.
+```text
+Input data → Data processing → PINN engine → Physics validation → Simulation results → Visualization
+```
 
 ## Current Implementation Status
 
-All components are part of the proposed architecture. Their implementation will proceed incrementally.
+All components above are part of the proposed architecture only. No machine learning, PDE, or simulation logic is implemented at this initial foundation stage.
