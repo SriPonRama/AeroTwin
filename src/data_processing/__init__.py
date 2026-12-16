@@ -7,6 +7,7 @@ from typing import Any
 __all__ = [
     "DEFAULT_DATASET_CONFIG",
     "FEATURE_COLUMNS",
+    "ModelReadyData",
     "SCALED_FEATURE_COLUMNS",
     "SCALED_TARGET_COLUMN",
     "SyntheticDatasetConfig",
@@ -20,7 +21,9 @@ __all__ = [
     "build_dataset_metadata",
     "generate_all_datasets",
     "generate_reference_solution",
+    "has_torch",
     "inspect_dataset_integrity",
+    "load_model_ready_data",
     "load_synthetic_datasets",
     "run_full_eda",
     "run_preprocessing_pipeline",
@@ -30,6 +33,8 @@ __all__ = [
     "sample_sensor_observations",
     "save_datasets",
     "split_sensor_observations",
+    "to_torch_tensors",
+    "verify_model_ready_data",
 ]
 
 _CONFIG_EXPORTS = {"DEFAULT_DATASET_CONFIG", "SyntheticDatasetConfig"}
@@ -52,6 +57,13 @@ _PREPROCESSOR_EXPORTS = {
     "run_preprocessing_pipeline",
     "split_sensor_observations",
 }
+_DATA_LOADER_EXPORTS = {
+    "ModelReadyData",
+    "has_torch",
+    "load_model_ready_data",
+    "to_torch_tensors",
+    "verify_model_ready_data",
+}
 
 
 def __getattr__(name: str) -> Any:
@@ -67,6 +79,10 @@ def __getattr__(name: str) -> Any:
         from src.data_processing import preprocessor
 
         return getattr(preprocessor, name)
+    if name in _DATA_LOADER_EXPORTS:
+        from src.data_processing import data_loader
+
+        return getattr(data_loader, name)
     if name in __all__:
         from src.data_processing import synthetic_generator
 
