@@ -6,7 +6,12 @@ from typing import Any
 
 __all__ = [
     "DEFAULT_DATASET_CONFIG",
+    "FEATURE_COLUMNS",
+    "SCALED_FEATURE_COLUMNS",
+    "SCALED_TARGET_COLUMN",
     "SyntheticDatasetConfig",
+    "TARGET_COLUMN",
+    "ThermalDataPreprocessor",
     "analyze_boundary_points",
     "analyze_collocation_points",
     "analyze_initial_conditions",
@@ -18,11 +23,13 @@ __all__ = [
     "inspect_dataset_integrity",
     "load_synthetic_datasets",
     "run_full_eda",
+    "run_preprocessing_pipeline",
     "sample_boundary_points",
     "sample_collocation_points",
     "sample_initial_conditions",
     "sample_sensor_observations",
     "save_datasets",
+    "split_sensor_observations",
 ]
 
 _CONFIG_EXPORTS = {"DEFAULT_DATASET_CONFIG", "SyntheticDatasetConfig"}
@@ -36,6 +43,15 @@ _VALIDATION_EXPORTS = {
     "load_synthetic_datasets",
     "run_full_eda",
 }
+_PREPROCESSOR_EXPORTS = {
+    "FEATURE_COLUMNS",
+    "SCALED_FEATURE_COLUMNS",
+    "SCALED_TARGET_COLUMN",
+    "TARGET_COLUMN",
+    "ThermalDataPreprocessor",
+    "run_preprocessing_pipeline",
+    "split_sensor_observations",
+}
 
 
 def __getattr__(name: str) -> Any:
@@ -47,6 +63,10 @@ def __getattr__(name: str) -> Any:
         from src.data_processing import dataset_validation
 
         return getattr(dataset_validation, name)
+    if name in _PREPROCESSOR_EXPORTS:
+        from src.data_processing import preprocessor
+
+        return getattr(preprocessor, name)
     if name in __all__:
         from src.data_processing import synthetic_generator
 
