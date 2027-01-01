@@ -10,18 +10,39 @@ __all__ = [
     "BaselineFNN",
     "BaselineModelConfig",
     "BaselineTrainingConfig",
+    "PINNLossBreakdown",
+    "PINNLossWeights",
+    "PINNModel",
+    "PINNModelConfig",
     "classify_boundary_points",
+    "compute_boundary_condition_loss",
+    "compute_initial_condition_loss",
+    "compute_pde_loss",
     "compute_regression_metrics",
+    "compute_sensor_data_loss",
+    "compute_total_pinn_loss",
     "evaluate_against_analytical_reference",
     "evaluate_baseline_model",
     "load_and_validate_reference_dataset",
     "load_baseline_checkpoint",
+    "load_pinn_sensor_training_tensors",
     "resolve_device",
     "set_reproducibility_seed",
     "train_baseline_model",
 ]
 
 _MODEL_EXPORTS = {"BaselineFNN", "BaselineModelConfig"}
+_PINN_MODEL_EXPORTS = {"PINNModel", "PINNModelConfig"}
+_PINN_LOSS_EXPORTS = {
+    "PINNLossBreakdown",
+    "PINNLossWeights",
+    "compute_boundary_condition_loss",
+    "compute_initial_condition_loss",
+    "compute_pde_loss",
+    "compute_sensor_data_loss",
+    "compute_total_pinn_loss",
+    "load_pinn_sensor_training_tensors",
+}
 _TRAINER_EXPORTS = {
     "BaselineTrainingConfig",
     "load_baseline_checkpoint",
@@ -47,6 +68,14 @@ def __getattr__(name: str) -> Any:
         from src.models import baseline_model
 
         return getattr(baseline_model, name)
+    if name in _PINN_MODEL_EXPORTS:
+        from src.models import pinn_model
+
+        return getattr(pinn_model, name)
+    if name in _PINN_LOSS_EXPORTS:
+        from src.models import pinn_losses
+
+        return getattr(pinn_losses, name)
     if name in _TRAINER_EXPORTS:
         from src.models import baseline_trainer
 
